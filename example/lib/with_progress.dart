@@ -32,7 +32,7 @@ class _WithProgressState extends State<WithProgress> {
     await DefaultCacheManager().emptyCache();
 
     PDFDocument.fromURLWithDownloadProgress(
-      'https://morth.nic.in/sites/default/files/dd12-13_0.pdf',
+      'https://www.adobe.com/support/products/enterprise/knowledgecenter/media/c4611_sample_explain.pdf',
       downloadProgress: (downloadProgress) => setState(() {
         this.downloadProgress = downloadProgress;
       }),
@@ -66,7 +66,7 @@ class _WithProgressState extends State<WithProgress> {
       document = await PDFDocument.fromAsset('assets/sample2.pdf');
     } else if (value == 2) {
       document = await PDFDocument.fromURL(
-        "https://morth.nic.in/sites/default/files/dd12-13_0.pdf",
+        "https://www.adobe.com/support/products/enterprise/knowledgecenter/media/c4611_sample_explain.pdf",
 
         /* cacheManager: CacheManager(
           Config(

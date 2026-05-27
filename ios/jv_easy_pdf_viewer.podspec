@@ -4,16 +4,20 @@
 #
 Pod::Spec.new do |s|
   s.name             = 'jv_easy_pdf_viewer'
-  s.version          = '1.1.2'
-  s.summary          = 'A new Flutter plugin project.'
+  s.version          = '1.3.0'
+  s.summary          = 'A simple and customizable PDF viewer for Flutter.'
   s.description      = <<-DESC
-A new Flutter plugin project.
+A Flutter plugin that renders PDF pages natively on Android and iOS and
+exposes them as ordinary Flutter widgets. Supports loading from asset,
+file, URL and raw bytes; includes a prebuilt viewer with in-document text
+search powered by PDFKit on iOS.
                        DESC
   s.homepage         = 'https://github.com/jitendravaishnavs/jv_easy_pdf_viewer'
   s.license          = { :file => '../LICENSE' }
   s.author           = { 'Jitendra vaishnav' => 'jitendravaishnav763@gmail.com' }
   s.source           = { :path => '.' }
-  s.source_files = 'Classes/**/*'
+  s.source_files     = 'jv_easy_pdf_viewer/Sources/jv_easy_pdf_viewer/**/*.{h,m}'
+  s.public_header_files = 'jv_easy_pdf_viewer/Sources/jv_easy_pdf_viewer/include/**/*.h'
   s.dependency 'Flutter'
   s.platform = :ios, '12.0'
 

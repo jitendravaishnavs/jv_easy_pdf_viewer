@@ -1,30 +1,68 @@
-## 1.0.0
+## 1.3.1
+- Added updated screenshot
 
-- Upgraded to latest version of flutter
+## 1.3.0
 
-## 1.1.0
+### Added
+- `PDFDocument.fromBytes(Uint8List bytes, {String? filename, bool clearPreviewCache})`
+  for loading PDFs that are already held in memory.
+- In-document text search on iOS:
+  `PDFDocument.search(text, {caseSensitive, wholeWord})` uses PDFKit to search
+  all pages and returns a `List<PDFSearchResult>`, with each entry holding a
+  1-indexed page number and a context snippet around the match.
+- `PDFSearchResult` model (`page`, `context`) is now exported from the top-level library.
+- `PDFViewer.showSearch` (default `true`) adds an inline search overlay with
+  debounced auto-search (400 ms), case-sensitive (`Aa`) and whole-word (`W`) toggles,
+  previous/next match navigation, a result counter, expandable results list
+  with highlighted context snippets, and search history for the last 10 queries.
+- Android search stub: `search()` returns `null` on Android instead of throwing;
+  the viewer shows a "not supported" notice.
 
-- Ios compatibility 
+### Changed
+- Viewer UI simplified back to the original 4-button bottom navigation bar.
+- `PDFDocument.getAll()` now streams pages 1 through N in order.
+- URL-based examples now use a stable HTTPS sample PDF.
+- iOS podspec version, summary, description, and source paths are synced with
+  the package metadata.
 
-## 1.1.1
+### Fixed
+- Removed an accidental double-assignment of `PDFDocument.count` in every
+  loader.
+- Use `Handler(Looper.getMainLooper())` on Android in place of the
+  deprecated `Handler()` constructor.
 
-- Readme file updated
+### Platform
+- iOS plugin source migrated to the Swift Package Manager layout (`Package.swift`)
+  while retaining CocoaPods metadata for standard Flutter plugin publishing.
+- CocoaPods integration removed from the example app.
+- Dead `SwiftEasyPdfViewerPlugin.swift` template stub removed.
+- Stale `flutter_advanced_networkimage` reference removed from README.
+- `Function(double)` callback typedefs replaced with `ValueChanged<double>`.
 
+## 1.2.3
 
-## 1.1.2
-
-- ios method channel
-
-
-## 1.2.1
-
-- Ios pdf loading issue 
-
+- Linting issues
 
 ## 1.2.2
 
 - Viewer page loading issue resolved
 
-## 1.2.3
+## 1.2.1
 
-- Linting issues
+- Ios pdf loading issue
+
+## 1.1.2
+
+- ios method channel
+
+## 1.1.1
+
+- Readme file updated
+
+## 1.1.0
+
+- Ios compatibility
+
+## 1.0.0
+
+- Upgraded to latest version of flutter

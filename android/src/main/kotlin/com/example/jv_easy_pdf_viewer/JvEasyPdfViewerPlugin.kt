@@ -8,6 +8,7 @@ import android.graphics.pdf.PdfRenderer
 import android.os.Build
 import android.os.Handler
 import android.os.HandlerThread
+import android.os.Looper
 import android.os.ParcelFileDescriptor
 import android.os.Process
 import androidx.annotation.NonNull
@@ -40,7 +41,7 @@ class JvEasyPdfViewerPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
                 backgroundHandler = Handler(handlerThread.looper)
             }
         }
-        val mainThreadHandler = Handler()
+        val mainThreadHandler = Handler(Looper.getMainLooper())
         backgroundHandler?.post {
             when (call.method) {
                 "getNumberOfPages" -> {
@@ -58,6 +59,12 @@ class JvEasyPdfViewerPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
                 "clearCacheDir" -> {
                     clearCacheDir()
                     mainThreadHandler.post { result.success(null) }
+                }
+                "searchText" -> {
+                    // PDF text extraction is not available on Android via PdfRenderer.
+                    mainThreadHandler.post {
+                        result.error("UNSUPPORTED", "Text search is not supported on Android", null)
+                    }
                 }
                 else -> result.notImplemented()
             }

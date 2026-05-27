@@ -1,8 +1,5 @@
 include: package:flutter_lints/flutter.yaml
 
-formatter:
-  preserve_trailing_commas: true
-
 linter:
   rules:
     - unused_import: true

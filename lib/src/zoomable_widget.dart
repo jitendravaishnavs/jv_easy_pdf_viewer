@@ -387,11 +387,18 @@ class _ZoomableChildState extends AnimatedWidgetBaseState<_ZoomableChild> {
         -(_panOffset!.evaluate(animation)?.dy ?? 0),
       ),
       transform: Matrix4.identity()
-        ..translate(
-          _panOffset?.evaluate(animation)?.dx,
+        ..translateByDouble(
+          _panOffset?.evaluate(animation)?.dx ?? 0,
           _panOffset?.evaluate(animation)?.dy ?? 0,
+          0,
+          1,
         )
-        ..scale(_zoom!.evaluate(animation), _zoom!.evaluate(animation)),
+        ..scaleByDouble(
+          _zoom!.evaluate(animation) ?? 1,
+          _zoom!.evaluate(animation) ?? 1,
+          1,
+          1,
+        ),
       child: Transform.rotate(
         angle: _rotation!.evaluate(animation) ?? 0,
         child: widget.child,

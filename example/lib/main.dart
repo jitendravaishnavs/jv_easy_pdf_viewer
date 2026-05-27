@@ -42,8 +42,9 @@ class _MyAppState extends State<MyApp> {
     if (value == 1) {
       document = await PDFDocument.fromAsset('assets/sample2.pdf');
     } else if (value == 2) {
+      // Adobe official 4-page sample — HTTPS, stable host, ~88 KB.
       document = await PDFDocument.fromURL(
-        "https://morth.nic.in/sites/default/files/dd12-13_0.pdf",
+        "https://www.adobe.com/support/products/enterprise/knowledgecenter/media/c4611_sample_explain.pdf",
 
         /* cacheManager: CacheManager(
           Config(

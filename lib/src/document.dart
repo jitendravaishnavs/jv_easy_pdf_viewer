@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:jv_easy_pdf_viewer/src/page.dart';
+import 'package:jv_easy_pdf_viewer/src/pdf_search_result.dart';
 import 'package:path_provider/path_provider.dart';
 
 class PDFDocument {
@@ -39,7 +40,7 @@ class PDFDocument {
           'clearCacheDir': clearPreviewCache,
         },
       );
-      document.count = document.count = int.parse(pageCount);
+      document.count = int.parse(pageCount);
     } catch (e) {
       throw Exception('Error reading PDF! ${e.toString()}');
     }
@@ -79,7 +80,7 @@ class PDFDocument {
           'clearCacheDir': clearPreviewCache,
         },
       );
-      document.count = document.count = int.parse(pageCount);
+      document.count = int.parse(pageCount);
     } catch (e) {
       throw Exception('Error reading PDF! ${e.toString()}');
     }
@@ -169,11 +170,88 @@ class PDFDocument {
           'clearCacheDir': clearPreviewCache,
         },
       );
-      document.count = document.count = int.parse(pageCount);
+      document.count = int.parse(pageCount);
     } catch (e) {
       throw Exception('Error reading PDF! ${e.toString()}');
     }
     return document;
+  }
+
+  /// Load a PDF document from raw in-memory bytes.
+  ///
+  /// Useful when you already have the PDF contents in memory (downloaded via
+  /// your own HTTP client, decrypted, generated, retrieved from a database,
+  /// etc.) and do not want to round-trip through a URL or asset.
+  ///
+  /// [bytes] the PDF binary content.
+  /// [filename] optional file name (without extension) used when writing the
+  /// temporary file. Defaults to a UUID-ish unique name.
+  /// [clearPreviewCache] behaves the same as the other loaders.
+  static Future<PDFDocument> fromBytes(
+    Uint8List bytes, {
+    String? filename,
+    bool clearPreviewCache = true,
+  }) async {
+    File file;
+    try {
+      final Directory dir = await getApplicationDocumentsDirectory();
+      final String name =
+          filename ?? 'pdf_${DateTime.now().microsecondsSinceEpoch}';
+      file = File('${dir.path}/$name.pdf');
+      await file.writeAsBytes(bytes, flush: true);
+    } catch (e) {
+      throw Exception('Error writing bytes to temp file: $e');
+    }
+    final PDFDocument document = PDFDocument();
+    document._filePath = file.path;
+    try {
+      final dynamic pageCount = await _channel.invokeMethod(
+        'getNumberOfPages',
+        <String, dynamic>{
+          'filePath': file.path,
+          'clearCacheDir': clearPreviewCache,
+        },
+      );
+      document.count = int.parse(pageCount);
+    } catch (e) {
+      throw Exception('Error reading PDF! ${e.toString()}');
+    }
+    return document;
+  }
+
+  /// Search for [text] within this PDF document.
+  ///
+  /// Returns one [PDFSearchResult] per individual match, sorted by page then
+  /// occurrence order, each carrying a ~160-char context snippet.
+  ///
+  /// Returns `null` when text search is not supported on the current platform
+  /// (Android). Returns an empty list when [text] is not found.
+  ///
+  /// [caseSensitive] — match exact case (default `false`).
+  /// [wholeWord]     — only match complete words, not substrings (default `false`).
+  Future<List<PDFSearchResult>?> search(
+    String text, {
+    bool caseSensitive = false,
+    bool wholeWord = false,
+  }) async {
+    if (_filePath == null || text.trim().isEmpty) return <PDFSearchResult>[];
+    try {
+      final List<dynamic>? raw = await _channel
+          .invokeMethod<List<dynamic>>('searchText', <String, dynamic>{
+            'filePath': _filePath!,
+            'searchText': text,
+            'caseSensitive': caseSensitive,
+            'wholeWord': wholeWord,
+          });
+      if (raw == null) return <PDFSearchResult>[];
+      return raw
+          .cast<Map<dynamic, dynamic>>()
+          .map(PDFSearchResult.fromMap)
+          .toList();
+    } on PlatformException catch (e) {
+      if (e.code == 'UNSUPPORTED') return null;
+      rethrow;
+    }
   }
 
   /// Clears an on-disk cache of previously rendered PDF previews.
@@ -242,17 +320,14 @@ class PDFDocument {
     _preloaded = true;
   }
 
-  // Stream all pages
-  Stream<PDFPage?> getAll({final Function(double)? onZoomChanged}) {
-    return Future.forEach<PDFPage?>(List<PDFPage?>.filled(count, null), (
-          PDFPage? i,
-        ) async {
-          final dynamic data = await _channel.invokeMethod(
-            'getPage',
-            <String, Object?>{'filePath': _filePath, 'pageNumber': i},
-          );
-          return PDFPage(data, 1, onZoomChanged: onZoomChanged);
-        }).asStream()
-        as Stream<PDFPage?>;
+  /// Stream all pages in order, one [PDFPage] at a time.
+  Stream<PDFPage> getAll({final ValueChanged<double>? onZoomChanged}) async* {
+    for (int pageNumber = 1; pageNumber <= count; pageNumber++) {
+      final dynamic data = await _channel.invokeMethod(
+        'getPage',
+        <String, Object?>{'filePath': _filePath, 'pageNumber': pageNumber},
+      );
+      yield PDFPage(data, pageNumber, onZoomChanged: onZoomChanged);
+    }
   }
 }

@@ -7,7 +7,7 @@ class MockJvEasyPdfViewerPlatform
     with MockPlatformInterfaceMixin
     implements JvEasyPdfViewerPlatform {
   @override
-  Future<String?> getPlatformVersion() => Future.value('42');
+  Future<String?> getPlatformVersion() => Future<String?>.value('42');
 }
 
 void main() {
