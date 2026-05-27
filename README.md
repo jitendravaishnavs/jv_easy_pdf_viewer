@@ -19,7 +19,7 @@ flutter pub add jv_easy_pdf_viewer
 
 This code produces the following view:
 
-![demo](./demo1.png)
+![demo1](./demo1.png)
 
 ### Platform notes
 
