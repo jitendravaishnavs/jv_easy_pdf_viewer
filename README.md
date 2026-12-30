@@ -23,10 +23,10 @@ This code produces the following view:
 
 ### Platform notes
 
-- **Android** - no permissions required; previews are written to the app's
+- **Android** - requires `minSdk` 24+; no permissions required; previews are written to the app's
   cache directory.
-- **iOS** - no permissions required; previews are written to the app's
-  Caches directory. Text search is powered by PDFKit (iOS 11+).
+- **iOS** - requires iOS 15.0+; supports Swift Package Manager (SPM) and CocoaPods; no permissions required; previews are written to the app's
+  Caches directory. Text search is powered by PDFKit.
 
 ---
 

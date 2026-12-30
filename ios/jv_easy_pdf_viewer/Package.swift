@@ -8,7 +8,7 @@ import PackageDescription
 let package = Package(
     name: "jv_easy_pdf_viewer",
     platforms: [
-        .iOS("12.0"),
+        .iOS("15.0"),
     ],
     products: [
         .library(name: "jv-easy-pdf-viewer", targets: ["jv_easy_pdf_viewer"]),
@@ -22,7 +22,9 @@ let package = Package(
             dependencies: [
                 .product(name: "FlutterFramework", package: "FlutterFramework"),
             ],
-            resources: [],
+            resources: [
+                .process("PrivacyInfo.xcprivacy"),
+            ],
             cSettings: [
                 .headerSearchPath("include/jv_easy_pdf_viewer"),
             ]

@@ -1,3 +1,22 @@
+## 1.4.0
+
+### Changed
+- Upgraded to Flutter 3.50 / Dart 3.13+ (`sdk: ^3.13.0`, `flutter: ">=3.47.0"`).
+- Upgraded direct dependencies to latest versions:
+  - `flutter_cache_manager: ^3.6.0`
+  - `path_provider: ^2.1.7`
+  - `plugin_platform_interface: ^2.1.8`
+- Modernized iOS Swift Package Manager & CocoaPods configuration:
+  - Raised minimum iOS deployment target to `15.0` in `Package.swift`, `jv_easy_pdf_viewer.podspec`, and the example Xcode project.
+  - Moved `PrivacyInfo.xcprivacy` into the SPM target sources and enabled it in both `Package.swift` and `jv_easy_pdf_viewer.podspec`.
+  - Synced `jv_easy_pdf_viewer.podspec` version to `1.4.0`.
+- Modernized Android Gradle configuration (matching Flutter 3.50.4):
+  - Migrated plugin build script to `build.gradle.kts` with Gradle `9.5.0`, AGP `9.3.1`, Kotlin `2.4.20`, Java `17`, `compileSdk = 36`, and `minSdk = 24`.
+  - Updated the example app to Gradle `9.5.0`, AGP `9.3.1`, Kotlin `2.4.20`, Java `17`, `flutter.ndkVersion`, `cupertino_icons: ^2.0.0`, and `flutter_lints: ^6.0.0`.
+
+## 1.3.2
+- Bumped package version to `1.3.2`.
+
 ## 1.3.1
 - Added updated screenshot
 

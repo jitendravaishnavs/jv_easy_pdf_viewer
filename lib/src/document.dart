@@ -268,11 +268,11 @@ class PDFDocument {
   /// [page] defaults to `1` and must be equal or above it
   Future<PDFPage> get({
     int page = 1,
-    final Function(double)? onZoomChanged,
-    final int? zoomSteps,
-    final double? minScale,
-    final double? maxScale,
-    final double? panLimit,
+    Function(double)? onZoomChanged,
+    int? zoomSteps,
+    double? minScale,
+    double? maxScale,
+    double? panLimit,
   }) async {
     assert(page > 0);
     if (_preloaded && _pages.isNotEmpty) return _pages[page - 1];
@@ -292,11 +292,11 @@ class PDFDocument {
   }
 
   Future<void> preloadPages({
-    final Function(double)? onZoomChanged,
-    final int? zoomSteps,
-    final double? minScale,
-    final double? maxScale,
-    final double? panLimit,
+    Function(double)? onZoomChanged,
+    int? zoomSteps,
+    double? minScale,
+    double? maxScale,
+    double? panLimit,
   }) async {
     int countvar = 1;
     for (final Null _ in List<dynamic>.filled(count, null)) {
@@ -321,7 +321,7 @@ class PDFDocument {
   }
 
   /// Stream all pages in order, one [PDFPage] at a time.
-  Stream<PDFPage> getAll({final ValueChanged<double>? onZoomChanged}) async* {
+  Stream<PDFPage> getAll({ValueChanged<double>? onZoomChanged}) async* {
     for (int pageNumber = 1; pageNumber <= count; pageNumber++) {
       final dynamic data = await _channel.invokeMethod(
         'getPage',

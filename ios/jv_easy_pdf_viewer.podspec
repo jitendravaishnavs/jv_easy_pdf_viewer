@@ -4,7 +4,7 @@
 #
 Pod::Spec.new do |s|
   s.name             = 'jv_easy_pdf_viewer'
-  s.version          = '1.3.0'
+  s.version          = '1.4.0'
   s.summary          = 'A simple and customizable PDF viewer for Flutter.'
   s.description      = <<-DESC
 A Flutter plugin that renders PDF pages natively on Android and iOS and
@@ -19,7 +19,7 @@ search powered by PDFKit on iOS.
   s.source_files     = 'jv_easy_pdf_viewer/Sources/jv_easy_pdf_viewer/**/*.{h,m}'
   s.public_header_files = 'jv_easy_pdf_viewer/Sources/jv_easy_pdf_viewer/include/**/*.h'
   s.dependency 'Flutter'
-  s.platform = :ios, '12.0'
+  s.platform = :ios, '15.0'
 
   # Flutter.framework does not contain a i386 slice.
   s.pod_target_xcconfig = { 'DEFINES_MODULE' => 'YES', 'EXCLUDED_ARCHS[sdk=iphonesimulator*]' => 'i386' }
@@ -29,5 +29,5 @@ search powered by PDFKit on iOS.
   # required reason APIs, update the PrivacyInfo.xcprivacy file to describe your
   # plugin's privacy impact, and then uncomment this line. For more information,
   # see https://developer.apple.com/documentation/bundleresources/privacy_manifest_files
-  # s.resource_bundles = {'jv_easy_pdf_viewer_privacy' => ['Resources/PrivacyInfo.xcprivacy']}
+  s.resource_bundles = {'jv_easy_pdf_viewer_privacy' => ['jv_easy_pdf_viewer/Sources/jv_easy_pdf_viewer/PrivacyInfo.xcprivacy']}
 end

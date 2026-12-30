@@ -14,3 +14,7 @@ analyzer:
     use_build_context_synchronously: ignore
     strict_top_level_inference: ignore
     unnecessary_overrides: ignore
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
